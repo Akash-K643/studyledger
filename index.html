@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f3">
+    <title>Study Ledger — Focus, one task at a time</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Study Ledger home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Study Ledger</span>
+        </a>
+        <div class="topbar-actions">
+          <span class="local-note"><span class="status-dot"></span> Saved in this browser</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+            <span class="theme-icon" aria-hidden="true">☀</span>
+            <span class="theme-label">Light</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+          <h1 id="page-title">Make time for what matters.</h1>
+          <p class="hero-copy">One task at a time. Every pause, resume, and focused minute gets recorded.</p>
+        </div>
+        <div class="today-card">
+          <span class="today-label">TODAY'S FOCUS</span>
+          <strong id="today-total">00:00:00</strong>
+          <span id="today-date" class="today-date"></span>
+        </div>
+      </section>
+
+      <section class="panel new-task-panel" aria-labelledby="new-task-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">READY WHEN YOU ARE</p>
+            <h2 id="new-task-title">Add a task</h2>
+          </div>
+        </div>
+        <form id="task-form" class="task-form">
+          <label class="sr-only" for="task-name">Task name</label>
+          <input id="task-name" name="task" type="text" maxlength="120" placeholder="What are you working on?" autocomplete="off" required>
+          <label class="sr-only" for="task-subject">Subject</label>
+          <input id="task-subject" name="subject" type="text" list="subject-options" maxlength="60" placeholder="Choose or type a subject" autocomplete="off">
+          <datalist id="subject-options"></datalist>
+          <button class="button button-primary" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+        </form>
+        <p class="helper-text">Type a new subject or choose a saved one. Starting a different task automatically pauses the one currently running.</p>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="log-title">
+        <div class="section-heading log-heading">
+          <div>
+            <p class="eyebrow">YOUR RECORD</p>
+            <h2 id="log-title">Task log <span id="task-count" class="count-badge">0</span></h2>
+          </div>
+          <div class="table-actions">
+            <button id="import-button" class="button button-secondary" type="button">Import CSV</button>
+            <input id="csv-file" class="sr-only" type="file" accept=".csv,text/csv">
+            <button id="export-button" class="button button-secondary" type="button">Export CSV</button>
+            <button id="reset-button" class="button button-quiet" type="button">Reset table</button>
+          </div>
+        </div>
+
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Subject</th>
+                <th scope="col">Date</th>
+                <th scope="col">Started</th>
+                <th scope="col">Ended</th>
+                <th scope="col">Focused time</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Timer actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="task-rows"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">◷</span>
+            <strong>Your next good session starts here.</strong>
+            <span>Add a task above, then press start when you're ready.</span>
+          </div>
+        </div>
+        <p class="table-footnote">All times use your device's local time. Pause and resume timestamps are included in each task's event details and CSV export.</p>
+      </section>
+
+      <section class="summary-section" aria-labelledby="summary-title">
+        <div class="summary-header">
+          <div>
+            <p class="eyebrow">A LITTLE LOOK BACK</p>
+            <h2 id="summary-title">Study summary</h2>
+          </div>
+          <button id="copy-summary-button" class="button button-secondary" type="button">Copy summary</button>
+        </div>
+        <pre id="summary-output" class="summary-output"></pre>
+      </section>
+
+      <footer class="footer">
+        <span>Private by design — your records stay in this browser.</span>
+        <span>Export a CSV to keep a backup or move your log.</span>
+      </footer>
+    </main>
+  </body>
+</html>
