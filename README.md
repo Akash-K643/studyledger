@@ -2,6 +2,9 @@
 
 A personal study-task timer built with plain HTML, CSS, and JavaScript. It can be hosted as static files; it does not need an API key, backend, or database.
 
+##website
+  https://akash-k643.github.io/studyledger/
+
 ## Use
 
 Open `index.html` in a modern browser or upload `index.html`, `styles.css`, and `app.js` to your static website host. Add a task, then start its timer. Only one timer runs at a time; starting another task automatically pauses the current one. Pause, resume, and finish actions are recorded with date and time.
